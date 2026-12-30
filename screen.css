@@ -64,3 +64,5 @@ dialog::backdrop{background:#010508ed;backdrop-filter:blur(10px)}body:has(dialog
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}}
 @media(min-width:881px){#loop{left:8%;width:92%}.veil{background:linear-gradient(90deg,#070b11 8%,#060b12d9 21%,#060b1266 41%,transparent 64%),linear-gradient(0deg,#050c17a9,transparent 27%,transparent 81%,#050c173b)}}
 @media(max-width:880px) and (min-width:651px){.hero h1{font-size:8.1vw}#loop{object-position:30% 44%}}
+.labs em{font-style:normal}
+@media(max-width:880px){.labs em{display:none}}

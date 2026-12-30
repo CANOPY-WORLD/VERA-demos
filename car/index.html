@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,">
-<title>VERA open-wheel race car · Flow Lab</title><meta name="description" content="Orbit an open-wheel race car as it drives through 80 mm of water at 72 km/h. Computed droplets, water surface and vortices, 960 ms.">
+<title>VERA · Spray &amp; airflow</title><meta name="description" content="Orbit an open-wheel race car as it drives through 80 mm of water at 72 km/h. Compare Q-criterion vortices, moving air tracers and water spray in the same 960 ms simulation.">
 <style>
 *{box-sizing:border-box}html,body{height:100%}body{margin:0;overflow:hidden;background:#070d10;color:#eaf4f4;font:14px/1.45 system-ui,"Noto Sans CJK SC",sans-serif}canvas{position:fixed;inset:0;touch-action:none;outline:none}
 header,footer,#panel{position:fixed;z-index:2}header{top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 24px;pointer-events:none;flex-wrap:wrap}
@@ -12,11 +12,122 @@ select{background:#0f1d20;border-color:#ffffff26}button:focus-visible,select:foc
 footer{left:0;right:0;bottom:0;padding:34px 24px 14px;background:linear-gradient(transparent,#060b0df2 45%)}#row{display:flex;align-items:center;gap:14px}#play{width:42px;height:42px;border-radius:50%;background:#7fe3d8;color:#06201d;font-size:16px;padding:0;flex:none}#play:hover{background:#a4efe6}
 #time{font-variant-numeric:tabular-nums;font-size:16px;min-width:84px}#line{flex:1;min-width:40px}#note{display:flex;justify-content:space-between;gap:6px 20px;flex-wrap:wrap;margin-top:8px;font-size:12px;color:#a9bdbd}a{color:#cfe3e2}
 #load{position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:#070d10;font-size:15px;color:#a9bdbd}#load[hidden]{display:none}
-@media(max-width:760px){header{padding:12px}nav{width:100%}nav button{flex:1;padding:7px 4px}#panel{left:12px;top:116px;width:176px;padding:4px 11px 8px}footer{padding:26px 12px 10px}#row{gap:9px}#note{font-size:11px}#time{min-width:70px;font-size:14px}}
+[hidden]{display:none!important}
+header{padding:18px 24px}h1{font-size:18px;display:flex;align-items:center;gap:16px;letter-spacing:-.035em;font-weight:500}
+h1 a{color:#86efdc;font-size:18px;letter-spacing:.12em;font-weight:680;pointer-events:auto;text-decoration:none}
+h1 a:hover{color:white}
+h1:before{content:"";width:1px;height:16px;background:#ffffff40;order:1}
+h1 span{order:2}
+nav, #panel{background:#0a1418e8;backdrop-filter:blur(12px);box-shadow:0 6px 25px #0002}
+nav button[aria-pressed=true],#modes button[aria-pressed=true]{background:#c8efe9;color:#071519}
+#panel{width:237px;padding:12px;top:80px}
+#modes{display:flex;gap:2px;padding:3px;background:#060c0f;border-radius:8px;border:1px solid #ffffff14}
+#modes button{flex:1;padding:6px 2px;font-weight:540;border-radius:6px}
+#modes i{display:inline-block;border-radius:50%;width:7px;height:7px;margin-right:5px;vertical-align:1px}
+#airkey{margin:13px 4px 10px;color:#bed0d2;font-size:12px}
+#airkey>div:first-child,label[for=density]{display:flex;justify-content:space-between;align-items:center}
+#airkey b{color:#ffca78;font-weight:550}
+.ramp.speed{background:linear-gradient(90deg,#ff6133,#ffa33b,#ffe880);height:4px}
+#airkey .tick{font-size:11px}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#cedede;padding:9px 3px 0}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font-size:17px;line-height:1}
+details[open] summary:after{content:"−"}
+details[open] summary{padding-bottom:8px}
+details{border-top:1px solid #ffffff1a;margin-top:9px}
+#airkey[hidden]+details{border:0;margin-top:1px}
+#airbox{margin:0 2px 6px;color:#a9bdbd;font-size:12px}
+input[type=range]{margin:4px 0}
+#density{accent-color:#ffbf62}
+#qbox{margin:3px}
+#layers{max-height:calc(100dvh - 201px);overflow-y:auto;scrollbar-width:thin}
+#layers .sw{padding:6px 2px}
+#layers .sw:after{flex:none}
+#air[aria-pressed=true]:after{background-color:#ffbf62}
+#hint{font-size:11px;color:#9bb3b9;margin:9px 2px 0}
+#note{color:#afc1c4}
+#row{gap:12px}
+@media(max-width:940px) {
+  header{padding:12px 16px}nav button{padding:6px 8px}#panel{left:16px;top:68px}
+}
+@media(max-width:740px) {
+  h1{font-size:16px} h1 a{font-size:16px}
+  header{padding:12px;gap:9px}nav{width:100%}nav button{flex:1;padding:7px 2px;font-size:12px;white-space:nowrap}
+  #panel{left:12px;top:98px;width:214px;padding:8px 9px}
+  #airkey{margin:7px 2px 4px} .ramp.speed{margin:3px 0 0}
+  details{margin-top:5px} summary{padding-top:5px} #layers{max-height:calc(100dvh - 242px)}
+  footer{padding:18px 12px 10px}#row{gap:8px}#note{font-size:10px;gap:3px}#time{min-width:64px;font-size:14px}#play{width:36px;height:36px}#rate{padding:6px 4px}
+}
+@media(max-width:400px){
+  nav button{font-size:11px}nav{gap:1px}#note{font-size:10px}#rate{max-width:65px}
+}
+@media(max-height:580px) {
+  header{padding:6px 10px;gap:3px}h1{font-size:14px}
+  nav button{padding:4px;font-size:11px}nav{width:auto}#panel{top:50px;left:10px;width:198px;padding:7px}
+  #layers{max-height:calc(100dvh - 124px)} #note{display:none} footer{padding:10px} #play{width:32px;height:32px}
+  #airkey{margin:4px} #airkey .tick{font-size:10px} details{margin-top:3px} summary{padding-top:4px}
+}
+@media(max-height:580px) and (max-width:610px){h1 span,h1:before{display:none}}
+#airtype{margin:7px 1px 10px;display:flex;border-bottom:1px solid #ffffff28}
+#airtype button{flex:1;border-radius:0;border:0;border-bottom:2px solid transparent;font-size:13px;padding:6px 0;color:#9cb1b7}
+#airtype button[aria-pressed=true]{border-color:#83ebd6;color:#e9fbf9}
+#qbox label{font-size:12px}#iso{color:#f3f7ff;font-variant-numeric:tabular-nums}
+#qbox .ramp{background:linear-gradient(90deg,#83b9ea,#e1ebef,#edb198);height:4px}
+#qbox .tick{font-size:11px}
+#qdetail label{display:flex;justify-content:space-between;font-size:12px;color:#aac2c5;margin-top:4px}
+#airbox,#qdetail{padding:3px 2px 6px}
+#hint{line-height:1.4}
+#qbox input{height:14px;margin:6px 0}
+@media(max-width:740px){
+  #airtype{margin:3px 0 6px}#airtype button{font-size:12px;padding:6px 0}
+  #qbox label,#qbox .tick{font-size:11px}
+  #note a{white-space:normal}
+}
+@media(max-height:580px){
+  #airtype{margin:4px 0}#airtype button{font-size:12px;padding:3px}
+  #qbox label{font-size:11px}#qbox input{margin:2px 0}
+  #modes button{padding:3px}
+}
+.movies{font-size:12px;margin:8px 2px 0}#options:not([open]){border:0;margin-top:1px}
 </style>
-<header><h1><b>VERA</b>Open-wheel race car in 80 mm of water</h1><nav aria-label="Camera"><button data-view="car">Full car</button><button data-view="wheel">Front wheel</button><button data-view="side">Side</button><button data-view="wake">Wake</button><button id="turn" aria-pressed="true">Orbit</button></nav></header>
-<div id="panel"><button class="sw" id="drops" aria-pressed="true">Droplets</button><button class="sw" id="lake" aria-pressed="true">Water surface</button><button class="sw" id="vort" aria-pressed="false">Air vortices</button>
-<div id="qbox" hidden><label for="level">Q threshold <output id="iso"></output></label><input type="range" id="level" min="250" max="8000" step="50" value="1500"><div class="ramp"></div><div class="tick"><span>−86</span><span>spin, 1/s</span><span>+86</span></div></div></div>
+<header><h1><a href="../#demos" aria-label="VERA demos">VERA</a><span>Spray &amp; airflow</span></h1>
+<nav aria-label="Camera"><button data-view="car">Full car</button><button data-view="wheel">Front wheel</button><button data-view="side">Side</button><button data-view="wake">Wake</button><button data-view="top">Top</button><button id="turn" aria-pressed="false">Orbit</button></nav></header>
+<aside id="panel" aria-label="Flow display">
+  <div id="layers">
+    <div id="modes" role="group" aria-label="Flow">
+      <button data-mode="both" aria-pressed="true">Both</button>
+      <button data-mode="water" aria-pressed="false"><i style="background:#64d9fb"></i>Water</button>
+      <button data-mode="air" aria-pressed="false"><i style="background:#ffb348"></i>Air</button>
+    </div>
+    <details id="options"><summary>Layers</summary>
+    <div id="airtype" role="group" aria-label="Air display">
+      <button data-style="vort" aria-pressed="true">Q vortices</button>
+      <button data-style="air" aria-pressed="false">Air trails</button>
+    </div>
+    <div id="qbox">
+      <label for="level">Q threshold <output id="iso">750 s⁻²</output></label>
+      <input type="range" id="level" min="250" max="8000" step="50" value="750">
+      <div id="qkey"><div class="ramp"></div>
+      <div class="tick" aria-label="Streamwise vorticity in inverse seconds"><span>−86</span><span>ωₓ (s⁻¹)</span><span>+86</span></div></div>
+    </div>
+    <div id="airkey" hidden><div><b>Air speed</b><span>m/s</span></div>
+      <div class="ramp speed"></div><div class="tick"><span>0</span><span>15</span><span>30+</span></div>
+    </div>
+
+      <button class="sw" id="drops" aria-pressed="true">Droplets</button>
+      <button class="sw" id="lake" aria-pressed="true">Water surface</button>
+      <button class="sw" id="vort" aria-pressed="true">Q vortices</button>
+      <div id="qdetail"><label for="alpha">Opacity <output id="alphaValue">100%</output></label>
+        <input type="range" id="alpha" min="10" max="100" step="1" value="100">
+        </div>
+      <button class="sw" id="air" aria-pressed="false">Air trails</button>
+      <div id="airbox" hidden><label for="density">Trail density <output id="amount"></output></label>
+        <input type="range" min="5" max="100" step="5" value="40" id="density"></div>
+      <p id="hint">The shaded surfaces show air vortices. Blue and warm tones indicate opposite signs of streamwise vorticity. Water droplets are enlarged for visibility.</p><p class="movies"><a href="spray-q.mp4">Q video ↗</a> &nbsp; <a href="spray-air.mp4">Trails video ↗</a></p>
+    </details>
+  </div>
+</aside>
 <footer><div id="row"><button id="play" aria-label="Pause">❚❚</button><span id="time"></span><input type="range" id="line" min="0" max="200" value="0" aria-label="Time"><select id="rate" aria-label="Playback speed"><option value=".025">0.025×</option><option value=".05">0.05×</option><option value=".1" selected>0.1×</option><option value=".25">0.25×</option><option value="1">1× real time</option></select></div>
-<div id="note"><span>72 km/h · <span id="count"></span> water particles computed, a sample is shown · droplet size not to scale</span><span>Car model by <a href="https://sketchfab.com/3d-models/aston-martin-f1-amr23-2023-f6ba825a43b146a9b669934a4e1fd529" target="_blank" rel="noopener">Redgrund</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, modified. No team affiliation.</span></div></footer>
-<div id="load">Loading…</div><script type="module" src="./app.js"></script></html>
+<div id="note"><span>72 km/h · 80 mm water · <span id="count"></span> particles · sample shown</span><span><a href="spray-q.mp4">Video ↗</a>　 Car model by <a href="https://sketchfab.com/3d-models/aston-martin-f1-amr23-2023-f6ba825a43b146a9b669934a4e1fd529" target="_blank" rel="noopener">Redgrund</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, modified. No team affiliation.</span></div></footer>
+<div id="load"><div style="text-align:center"><div id="status" role="status">Loading 3D view…</div>
+<p><a href="spray-q.mp4">Watch the 10 s vortex video ↗</a></p></div></div><script type="module" src="./app.js?v=spray4"></script></html>

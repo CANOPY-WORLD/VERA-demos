@@ -19,6 +19,17 @@ The interactive mesh uses 161 snapshots of a cross section in the 102 million ce
 
 These viewers use WebGL 2. The 33-engine viewer uses a separate, finer run. The jet simulations omit combustion. The studies illustrate numerical methods and are unsuitable for predicting the performance of real equipment.
 
+### Spray and air vortices
+
+[Combined view](https://canopy-world.github.io/VERA-demos/car/) · [Front wheel](https://canopy-world.github.io/VERA-demos/car/#wheel) · [Wake](https://canopy-world.github.io/VERA-demos/car/#wake) · [Air trails](https://canopy-world.github.io/VERA-demos/car/#trails)
+
+[Watch the Q surfaces](https://canopy-world.github.io/VERA-demos/car/spray-q.mp4) or [compare air trails](https://canopy-world.github.io/VERA-demos/car/spray-air.mp4). Both silent clips use the same 201 snapshots and cameras.
+
+- **Both** overlays water and air from one two-way coupled simulation at 72 km/h in 80 mm of water. [Open the wake at 700.8 ms](https://canopy-world.github.io/VERA-demos/car/#wake) and press play to resume.
+- Under **Layers**, switch between **Q vortices** and **Air trails** at the same instant. The Q isosurface defaults to 750 s⁻². Raise the threshold to isolate stronger rotation or lower the opacity to see more of the spray. Blue and warm tints indicate negative and positive streamwise air vorticity, respectively. The positive axis points from the nose towards the wake.
+- **Air trails** follow passive markers integrated through the sampled, time-dependent velocity field. Their colour shows air speed relative to the car, capped at 30 m/s. The sampled water particles are enlarged blue dots.
+- Each saved air field has 75 × 25 × 38 samples. Frames are 4.8 ms apart. We compute [Q from rotation and strain](https://doi.org/10.1017/jfm.2019.75) using the velocity gradient in physical coordinates. The sample spacing limits visible detail. The simulation boundaries limit the spray. The overlays alone cannot establish that a particular vortex caused a droplet to move.
+
 ## Local preview
 
 Serve the repository root on a loopback HTTP server and open it in your browser. The static site uses relative links and needs no build step.
