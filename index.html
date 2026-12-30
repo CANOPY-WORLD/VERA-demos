@@ -6,12 +6,12 @@
   <meta name="theme-color" content="#070b11">
   <meta name="description" content="Four simulations by VERA. Watch water spray and air vortices, supersonic jets, pin-fin cooling and helium flow. Explore a moving computational mesh.">
   <meta property="og:title" content="VERA · Physics">
-  <meta property="og:description" content="Four simulations, an interactive race car wake and a moving mesh.">
-  <meta property="og:image" content="https://canopy-world.github.io/VERA-demos/media/mach.jpg">
+  <meta property="og:description" content="Explore spray, air vortices, GPU cooling and a moving mesh.">
+  <meta property="og:image" content="https://canopy-world.github.io/VERA-demos/media/wake.jpg">
   <title>VERA · Physics</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="screen.css?v=physics1">
-  <script src="screen.js?v=physics1" defer></script>
+  <link rel="stylesheet" href="screen.css?v=physics2">
+  <script src="screen.js?v=physics2" defer></script>
   <script src="mesh.js" defer></script>
 </head>
 <body>
@@ -24,34 +24,35 @@
 </header>
 <main>
   <section id="feature" aria-label="VERA film">
-    <video poster="media/mach.jpg" muted loop playsinline id="loop" aria-hidden="true" preload="none"></video>
+    <video poster="media/wake.jpg" muted loop playsinline id="loop" aria-hidden="true" preload="none"></video>
     <div class="veil"></div>
     <div class="wrap hero">
       <div>
         <h1>Physics</h1>
-        <a class="launch" href="film/VERA-Physics.mp4?v=physics1" data-film="0">
+        <a class="launch" href="film/VERA-Physics.mp4?v=physics2" data-film="0">
           <i class="circle"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3L21 12L6 21Z"/></svg></i>
           <b>Play film</b><time>01:00</time>
         </a>
       </div>
-      <div class="motion"><span class="mono">Mach number</span><span class="ramp"></span><button id="loopControl" type="button" aria-label="Pause background" hidden>Ⅱ</button></div>
+      <div class="motion"><a href="car/?v=spray4#wake" data-car class="hero-scene">Spray &amp; vortices ↗</a><button id="loopControl" type="button" aria-label="Pause background" hidden>Ⅱ</button></div>
     </div>
   </section>
   <section class="wrap" id="demos">
     <div class="heading">
       <h2>Demos</h2>
-      <a href="film/VERA-Flow-Studies.mp4?v=physics1" data-film="1" class="reel"><span class="triangle"></span>Full reel <time>01:30</time></a>
+      <a href="film/VERA-Flow-Studies.mp4?v=physics2" data-film="1" class="reel"><span class="triangle"></span>Full reel <time>01:30</time></a>
     </div>
     <div class="cards">
-      <a href="car/?v=spray4#wake" data-car aria-haspopup="dialog" aria-label="Open spray and vortices in 3D"><div><img src="media/thumb-spray.jpg?v=physics1" alt="Water spray and air vortices in the wake of an open-wheel race car"><span class="cube">3D</span></div><h3><small>01</small> Spray &amp; vortices</h3></a>
-      <a href="film/VERA-Flow-Studies.mp4?v=physics1#t=20" data-film="1" data-study="1"><div><img src="media/thumb-jets.jpg" alt="The cross section of thirty-three jet plumes"><span>▶</span></div><h3><small>02</small> Supersonic jets</h3></a>
-      <a href="film/VERA-Flow-Studies.mp4?v=physics1#t=44" data-film="1" data-study="2"><div><img src="media/thumb-wakes.jpg" alt="Counter-rotating water vortices between pin fins"><span>▶</span></div><h3><small>03</small> GPU cooling</h3></a>
-      <a href="film/VERA-Flow-Studies.mp4?v=physics1#t=66" data-film="1" data-study="3"><div><img src="media/thumb-helium.jpg" alt="Computed helium streamlines in a spherical core"><span>▶</span></div><h3><small>04</small> Helium flow</h3></a>
+      <a href="car/?v=spray4#wake" data-car aria-haspopup="dialog" aria-label="Open spray and vortices in 3D"><div><img src="media/thumb-spray.jpg?v=physics2" alt="Water spray and air vortices in the wake of an open-wheel race car"><span class="cube">3D</span></div><h3><small>01</small> Spray &amp; vortices</h3></a>
+      <a href="film/VERA-Flow-Studies.mp4?v=physics2#t=20" data-film="1" data-study="1"><div><img src="media/thumb-jets.jpg" alt="The cross section of thirty-three jet plumes"><span>▶</span></div><h3><small>02</small> Supersonic jets</h3></a>
+      <a href="gpu/" data-gpu aria-haspopup="dialog" aria-label="Open the GPU die and cold plate in 3D"><div><img src="media/thumb-wakes.jpg?v=physics2" alt="Exploded view of a GPU die beneath a water-cooled copper plate with 189 pins"><span class="cube">3D</span></div><h3><small>03</small> GPU cooling</h3></a>
+      <a href="film/VERA-Flow-Studies.mp4?v=physics2#t=66" data-film="1" data-study="3"><div><img src="media/thumb-helium.jpg" alt="Computed helium streamlines in a spherical core"><span>▶</span></div><h3><small>04</small> Helium flow</h3></a>
     </div>
     <div class="labs"><h3>3D demos</h3>
       <a href="car/?v=spray4#wake" data-car aria-label="Race car, spray and vortices">Race car<em> · Spray &amp; vortices</em> <span>↗</span></a>
       <a href="engine/">Single nozzle <span>↗</span></a>
       <a href="jets/?lang=en#field">33 engines <span>↗</span></a>
+      <a href="gpu/" data-gpu>GPU cooling <span>↗</span></a>
     </div>
   </section>
   <section class="wrap" id="mesh">
@@ -81,9 +82,9 @@
     <details id="methods">
       <summary>Simulation notes</summary>
       <div class="notes">
-        <p><b>Spray &amp; vortices</b>The car drives through 80 mm of water at 72 km/h. The <a href="car/?v=spray4#wake" data-car>3D view</a> shows water particles and air vortices at Q = 750 s⁻². The <a href="film/VERA-Flow-Studies.mp4?v=physics1" data-film="1" data-study="0">reel</a> repeats the same instants with air trails. Particle sizes are illustrative. The simulation box limits the spray.</p>
+        <p><b>Spray &amp; vortices</b>The car drives through 80 mm of water at 72 km/h. The <a href="car/?v=spray4#wake" data-car>3D view</a> shows water particles and air vortices at Q = 750 s⁻². The <a href="film/VERA-Flow-Studies.mp4?v=physics2" data-film="1" data-study="0">reel</a> repeats the same instants with air trails. Particle sizes are illustrative. The simulation box limits the spray.</p>
         <p><b>Supersonic jets</b>Colour shows Mach number. The moving mesh above tracks the same grid indices over the first 40 ms, near 1 m below the nozzles. Every second line is shown. The separate 3D viewer uses a finer 159 million cell run. Both simulate gas flow without combustion.</p>
-        <p><b>GPU cooling</b>Water flows around 189 copper pins in a conceptual cold plate. Blue and orange show opposite signs of vorticity. Tracer paths use the in-plane velocity. The second colour scale shows water temperature.</p>
+        <p><b>GPU cooling</b>The <a href="gpu/" data-gpu>3D view</a> separates a conceptual GPU die from its cold plate and 189 copper pins. Adjust the spacing in Layers. Colour shows temperature. In the Vortices view, vorticity magnitude controls water opacity. The <a href="film/VERA-Flow-Studies.mp4?v=physics2#t=44" data-film="1" data-study="2">film chapter</a> follows the assembly with a midplane view. Blue and orange mark opposite signs of vorticity in that section.</p>
         <p><b>Helium flow</b>The first view follows helium through gyroid channels. The next shows a two-metre spherical core. Streamlines use the computed velocity at each scale. The whole-core model averages over the pores. This is a concept study without full-system experimental validation.</p>
       </div>
       <p>Clocks show simulation time. Views may replay the same event at different speeds. Marker brightness and motion help trace the flow. Values outside a colour scale use its end colours.</p>
@@ -92,25 +93,25 @@
       <summary>Credits &amp; downloads</summary>
       <p>Simulations and visualisation by VERA. Original instrumental score made with Sound.</p>
       <p>Car geometry adapted from <a href="https://sketchfab.com/3d-models/aston-martin-f1-amr23-2023-f6ba825a43b146a9b669934a4e1fd529">Redgrund’s AMR23</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The geometry and livery were modified for VERA. No team affiliation.</p>
-      <p class="downloads"><a download href="film/VERA-Physics.mp4?v=physics1">Film · 1080p ↓</a><a download href="film/VERA-mobile.mp4?v=physics1">Film · 720p ↓</a><a download href="film/VERA-Flow-Studies.mp4?v=physics1">Silent reel · 720p ↓</a><a download href="car/spray-q.mp4">Spray &amp; vortices · 1080p ↓</a><a download href="car/spray-air.mp4">Spray &amp; air trails · 1080p ↓</a></p>
+      <p class="downloads"><a download href="film/VERA-Physics.mp4?v=physics2">Film · 1080p ↓</a><a download href="film/VERA-mobile.mp4?v=physics2">Film · 720p ↓</a><a download href="film/VERA-Flow-Studies.mp4?v=physics2">Silent reel · 720p ↓</a><a download href="car/spray-q.mp4">Spray &amp; vortices · 1080p ↓</a><a download href="car/spray-air.mp4">Spray &amp; air trails · 1080p ↓</a></p>
     </details>
   </section>
 </main>
 <footer class="wrap"><a href="#top">VERA ↑</a><a href="https://github.com/CANOPY-WORLD/VERA-demos">GitHub ↗</a></footer>
 <dialog id="cinema" aria-label="VERA player">
   <div class="cap"><h2 id="playing">Physics</h2>
-    <div id="carActions" hidden>
-      <button type="button" id="playCar"><span class="triangle"></span> Play chapter</button>
-      <a id="carLink" href="car/?v=spray4#wake" target="_blank" rel="noopener">Open separately ↗</a>
+    <div id="sceneActions" hidden>
+      <button type="button" id="playChapter"><span class="triangle"></span> Play chapter</button>
+      <a id="sceneLink" href="car/?v=spray4#wake" target="_blank" rel="noopener">Open separately ↗</a>
     </div>
-    <button type="button" id="toCar" hidden>Explore in 3D ↗</button>
+    <button type="button" id="toScene" hidden>Explore in 3D ↗</button>
     <button id="dismiss" aria-label="Close player" autofocus>×</button></div>
-  <div id="carHost" hidden></div>
+  <div id="sceneHost" hidden></div>
   <video controls playsinline preload="none" id="player"></video>
   <p hidden id="unavailable">Use the MP4 link below to open the film.</p>
   <div class="player-foot">
     <div id="jump" role="group" aria-label="Chapters"><button>Spray</button><button>Jets</button><button>GPU cooling</button><button>Helium</button></div>
-    <a id="download" href="film/VERA-Physics.mp4?v=physics1" download>MP4 ↓</a>
+    <a id="download" href="film/VERA-Physics.mp4?v=physics2" download>MP4 ↓</a>
   </div>
 </dialog>
 </body>

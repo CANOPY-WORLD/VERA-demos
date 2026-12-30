@@ -8,8 +8,10 @@ A 60-second film with an original instrumental score and a 90-second silent reel
 | --- | --- | --- |
 | [Spray and vortices](https://canopy-world.github.io/VERA-demos/#spray) | 00:00 | Water droplets, air vortices and air trails around an open-wheel car |
 | [Supersonic jets](https://canopy-world.github.io/VERA-demos/#jets) | 00:20 | Mach number on a moving mesh |
-| [GPU cooling](https://canopy-world.github.io/VERA-demos/#cooling) | 00:44 | In-plane motion, vorticity and water temperature |
+| [GPU cooling](https://canopy-world.github.io/VERA-demos/#cooling) | 00:44 | Chip and cold plate, pin-fin wakes and water temperature |
 | [Helium flow](https://canopy-world.github.io/VERA-demos/#helium) | 01:06 | Streamlines at the pore scale and across a conceptual spherical core |
+
+The homepage loop shows water spray and air vortices at Q = 750 s⁻². A brief dissolve joins two instants near the end of the pass. Reduced motion and data saving start with a still image.
 
 The [race car demo](https://canopy-world.github.io/VERA-demos/#car) opens on the wake at 700.8 ms. Choose **Play chapter** to compare eight seconds of Q surfaces with the same eight seconds of air trails. Choose **Explore in 3D** during the car chapter to rotate the view or adjust the threshold.
 
@@ -17,7 +19,7 @@ The interactive mesh uses 161 snapshots of a cross section in the 102 million ce
 
 ## 3D demos
 
-[Race car](https://canopy-world.github.io/VERA-demos/#car) · [Single nozzle](https://canopy-world.github.io/VERA-demos/engine/) · [33 engines](https://canopy-world.github.io/VERA-demos/jets/?lang=en#field)
+[Race car](https://canopy-world.github.io/VERA-demos/#car) · [Single nozzle](https://canopy-world.github.io/VERA-demos/engine/) · [33 engines](https://canopy-world.github.io/VERA-demos/jets/?lang=en#field) · [GPU cooling](https://canopy-world.github.io/VERA-demos/#gpu)
 
 These viewers use WebGL 2. The 33-engine viewer uses a separate, finer run. The jet simulations omit combustion. The studies illustrate numerical methods and are unsuitable for predicting the performance of real equipment.
 
@@ -31,6 +33,14 @@ These viewers use WebGL 2. The 33-engine viewer uses a separate, finer run. The 
 - Under **Layers**, switch between **Q vortices** and **Air trails** at the same instant. The Q isosurface defaults to 750 s⁻². Raise the threshold to isolate stronger rotation or lower the opacity to see more of the spray. Blue and warm tints indicate negative and positive streamwise air vorticity, respectively. The positive axis points from the nose towards the wake.
 - **Air trails** follow passive markers integrated through the sampled, time-dependent velocity field. Their colour shows air speed relative to the car, capped at 30 m/s. The sampled water particles are enlarged blue dots.
 - Each saved air field has 75 × 25 × 38 samples. Frames are 4.8 ms apart. We compute [Q from rotation and strain](https://doi.org/10.1017/jfm.2019.75) using the velocity gradient in physical coordinates. The sample spacing limits visible detail. The simulation boundaries limit the spray. The overlays alone cannot establish that a particular vortex caused a droplet to move.
+
+### GPU cooling
+
+[Explore the assembly](https://canopy-world.github.io/VERA-demos/#gpu) · [Watch the chapter](https://canopy-world.github.io/VERA-demos/#cooling)
+
+A conceptual silicon die sits below a copper base and 189 staggered pins. **Layers** lets you separate or assemble the parts, hide the pins or water and show every eighth line of the surface grid. The spacing between the die and plate is for viewing. Select **Chip** to isolate the thermal pattern on the die.
+
+The viewer interpolates 111 colour images at 0.8 ms intervals. Each includes eight layers of water and one die surface. Temperature controls colour, with different scales for the water and silicon. In the **Vortices** view the magnitude of vorticity controls opacity. The film also shows signed vorticity on a fixed midplane. This model covers the chip and its cooler.
 
 ## Local preview
 

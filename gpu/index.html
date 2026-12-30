@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070d10">
+<title>VERA · GPU cooling</title>
+<meta name="description" content="Separate a conceptual GPU die from its pin-fin cold plate. Rotate the assembly and follow the water and chip temperatures.">
+<link rel="icon" href="../mark.svg"><style>
+*{box-sizing:border-box}html,body{margin:0;overflow:hidden;height:100%;color:#eaf4f4;background:#070d10;font:14px/1.4 system-ui,sans-serif;color-scheme:dark}
+[hidden]{display:none!important}canvas{position:fixed;inset:0;touch-action:none;outline:0}a,button,summary,select,input{color:inherit;font:inherit;cursor:pointer;accent-color:#8ae5d6}a{text-decoration:none}a:hover,summary:hover{color:#8ae5d6}
+button,select{font-size:13px;padding:7px 12px;background:none;border:1px solid transparent;border-radius:7px}button:hover{background:#d3ffff1a}nav button[aria-pressed=true],.seg button[aria-pressed=true]{color:#0b191c;background:#cbf1ec}
+button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid #8ae5d6;outline-offset:2px}
+header,footer,aside{position:fixed;z-index:2}header,nav,#row,summary,.sw,label,.seg,#keys{display:flex;align-items:center}header,summary,.sw,label{justify-content:space-between}
+header{left:0;top:0;right:0;gap:12px;padding:18px 24px;pointer-events:none}h1{font-size:17px;font-weight:500;margin:0}h1 a{font-weight:700;letter-spacing:.13em;color:#92eddb;border-right:1px solid #ffffff35;margin-right:15px;padding-right:15px}
+header a,nav{pointer-events:auto}nav,aside,select{background:#0a1419e8;border:1px solid #c0d9de26;border-radius:11px}nav,.seg{padding:4px;gap:3px}
+aside{top:78px;left:24px;width:213px;padding:12px 15px}#keys{gap:13px;flex-direction:column}
+.key{width:100%}.key small{display:flex;justify-content:space-between;font-size:11px;color:#c8d9dc;font-variant-numeric:tabular-nums}
+.key div{height:6px;margin:5px 0 3px;border-radius:3px}
+#waterbar div{background:linear-gradient(90deg,#2765e0,#00c2f8,#6cf3c2,#ffdc50,#ff6f30)}
+#chipbar div{background:linear-gradient(90deg,#0a0820,#7a2f92,#e85a55,#ffac30,#fff7c4)}
+details{border-top:1px solid #ffffff23;margin-top:11px;padding-top:10px}
+summary{font-size:13px;list-style:none}summary::-webkit-details-marker{display:none}summary:after{content:"+"}details[open] summary:after{content:"−"}
+.seg{background:#ffffff0c;margin:10px 0;border-radius:8px}.seg button{flex:1;padding:6px 1px;font-size:12px}
+.sw{width:100%;padding:6px 1px}.sw:after{content:"";width:23px;height:13px;border-radius:12px;background:radial-gradient(circle at 27% 50%,#eee 4px,transparent 5px),#31424a}
+.sw[aria-pressed=true]:after{background:radial-gradient(circle at 73% 50%,#071216 4px,transparent 5px),#8ae5d6}
+label{font-size:12px;margin:10px 0 4px;color:#adc0cb}#gap{width:100%;margin:0}#resetGap{width:100%;margin-top:9px;border-color:#d7ece942;color:#9befda}
+footer{left:0;right:0;bottom:0;padding:28px 24px 14px;background:linear-gradient(transparent,#02070acc)}#row{gap:15px}#play{border-radius:50%;width:41px;height:41px;color:#05171a;background:#8ae5d6;display:grid;place-items:center;font-size:16px;padding:0}#time{font-variant-numeric:tabular-nums;min-width:66px}#line{flex:1;min-width:35px}
+#note{margin-top:9px;display:flex;justify-content:space-between;gap:10px;color:#acbec5;font-size:12px}#note a,#fallback{text-decoration:underline;text-underline-offset:3px}
+#load{position:fixed;inset:0;z-index:5;background:linear-gradient(#03070bab,#03070bcc),url('../media/thumb-wakes.jpg') center/cover;display:grid;place-content:center;text-align:center;gap:15px}
+@media(max-width:980px){aside{left:15px;top:68px;width:180px;padding:9px 12px}header{padding:13px 15px}nav button{padding:7px 8px;font-size:12px}.key{font-size:12px}footer{padding:16px 15px 12px}#note{font-size:11px}}
+@media(max-width:730px){header{display:block;padding:12px 12px 0}h1{font-size:14px;margin-bottom:10px}nav{justify-content:space-between;gap:0}nav button{padding:6px;font-size:12px}aside{top:105px;left:12px;right:12px;width:auto;max-width:440px}#keys{flex-direction:row;gap:18px}.key{font-size:11px}.key div{height:4px;margin:4px 0 2px}.key small{font-size:10px}details{padding-top:6px;margin-top:6px}summary{font-size:12px}
+.choices{display:grid;grid-template-columns:1fr 1fr;column-gap:17px}.seg{margin:3px 0;grid-column:span 2}.seg button{padding:4px}#resetGap{width:auto;font-size:12px;margin-top:0;padding:4px}.sw{font-size:12px;padding:3px 0}label{margin:0}#gap{grid-column:span 2;margin-top:7px}
+footer{padding:16px 12px max(env(safe-area-inset-bottom),12px)}#play{width:35px;height:35px}#time{font-size:12px;min-width:53px}#row{gap:8px}#rate{padding:5px 7px}#note{font-size:10px}#note span span{display:none}}
+@media(max-width:365px){nav button{font-size:11px;padding:5px 3px}}
+@media(max-height:600px){header{display:flex;align-items:center;justify-content:space-between;padding:6px 12px}h1{font-size:13px;margin:0}nav button{padding:4px 7px;font-size:11px}aside{width:155px;right:auto;top:50px;max-height:calc(100vh - 125px);overflow:auto}#keys{display:none}details{margin:0;padding:0;border:0}.choices{display:block}.sw{padding:3px 0}.seg button{font-size:11px}footer{padding:10px 12px}#note{display:none}#play{height:32px;width:32px}}
+</style></head>
+<body>
+<header><h1><a href="../#demos">VERA</a>GPU cooling</h1>
+<nav aria-label="Camera"><button data-view="angle">Full view</button><button data-view="close">Pins</button><button data-view="top">Top</button><button data-view="chip">Chip</button><button data-view="side">Side</button><button id="turn" aria-pressed="false">Orbit</button></nav>
+</header>
+<aside>
+<div id="keys">
+<div id="waterbar" class="key">Water temperature<div></div><small><span>30</span><span>60 °C</span></small></div>
+<div id="chipbar" class="key">Chip temperature<div></div><small><span>40</span><span>122 °C</span></small></div>
+</div>
+<details id="controls"><summary>Layers</summary>
+<div class="choices">
+<div class="seg" role="group" aria-label="Water view"><button data-mode="0" aria-pressed="true">Vortices</button><button data-mode="1" aria-pressed="false">Temperature</button></div>
+<button class="sw" id="water" aria-pressed="true">Water</button>
+<button class="sw" id="pins" aria-pressed="true">Copper pins</button>
+<button class="sw" id="mesh" aria-pressed="false">Surface grid</button>
+<button id="resetGap">Assemble</button>
+<label for="gap">Layer spacing</label><input type="range" id="gap" min="0" max="16" step=".1" value="10">
+</div></details></aside>
+<footer><div id="row"><button id="play" aria-label="Play">▶</button><span id="time"></span><input id="line" aria-label="Simulation time" type="range" min="-8" max="80" step=".01" value="0"><select id="rate" aria-label="Playback speed"><option value=".4">0.4×</option><option value="1" selected>1×</option><option value="2">2×</option></select></div>
+<div id="note"><span>Concept GPU · 189 copper pins<span> · Layer spacing is illustrative</span></span><a href="../film/VERA-Flow-Studies.mp4?v=physics2#t=44,66" target="_blank" rel="noopener">Video ↗</a></div>
+</footer>
+<div id="load"><span>Loading GPU cooling…</span><a id="fallback" href="../film/VERA-Flow-Studies.mp4?v=physics2#t=44,66" hidden>Play chapter ↗</a></div>
+<script type="module">import('./app.js?v=1').catch(()=>{document.querySelector('#load span').textContent='3D preview unavailable';document.getElementById('fallback').hidden=false})</script>
+</body></html>
