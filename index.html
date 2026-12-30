@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#070b11">
+  <meta name="description" content="Four simulations by VERA. Watch water spray, supersonic jets, pin-fin cooling and helium flow. Explore a moving computational mesh.">
+  <meta property="og:title" content="VERA — Fluid Dynamics">
+  <meta property="og:description" content="A film, four flow studies and an interactive moving mesh.">
+  <meta property="og:image" content="https://canopy-world.github.io/VERA-demos/media/mach.jpg">
+  <title>VERA · Fluid Dynamics</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="screen.css">
+  <script src="screen.js" defer></script>
+  <script src="mesh.js" defer></script>
+</head>
+<body>
+<header class="wrap" id="top">
+  <a href="#top" class="brand" aria-label="VERA home">
+    <svg viewBox="0 0 200 38" fill="currentColor" aria-hidden="true"><path d="M0 1h9l15 28L39 1h9L28 37h-8zM56 1h36v7H64v8h24v6H64v8h28v7H56zM103 1h28c17 0 18 20 5 24l12 12h-11l-11-11h-15v11h-8zm8 7v11h19c8 0 8-11 0-11z" fill-rule="evenodd"/><path d="M150 37l20-36h9l21 36h-9l-16.5-29-16 29z"/><path d="M171 31l4-7 4 7z" fill="#8af3df"/></svg>
+  </a>
+  <nav aria-label="Main"><a href="#film" data-film="0">Film</a><a href="#demos">Demos</a><a href="#mesh">Moving mesh</a></nav>
+  <a class="gh" href="https://github.com/CANOPY-WORLD/VERA-demos">GitHub <span>↗</span></a>
+</header>
+<main>
+  <section id="feature" aria-label="VERA film">
+    <video poster="media/mach.jpg" muted loop playsinline id="loop" aria-hidden="true" preload="none"></video>
+    <div class="veil"></div>
+    <div class="wrap hero">
+      <div>
+        <h1>Fluid<br>Dynamics</h1>
+        <a class="launch" href="film/VERA-Fluid-Dynamics.mp4" data-film="0">
+          <i class="circle"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3L21 12L6 21Z"/></svg></i>
+          <b>Play film</b><time>01:00</time>
+        </a>
+      </div>
+      <div class="motion"><span class="mono">Mach number</span><span class="ramp"></span><button id="loopControl" type="button" aria-label="Pause background" hidden>Ⅱ</button></div>
+    </div>
+  </section>
+  <section class="wrap" id="demos">
+    <div class="heading">
+      <h2>Flow studies</h2>
+      <a href="film/VERA-Flow-Studies.mp4" data-film="1" class="reel"><span class="triangle"></span>Full reel <time>01:30</time></a>
+    </div>
+    <div class="cards">
+      <a href="film/VERA-Flow-Studies.mp4#t=0" data-film="1" data-study="0"><div><img src="media/thumb-spray.jpg" alt="Water particles flowing around an open-wheel race car"><span>▶</span></div><h3><small>01</small> Water spray</h3></a>
+      <a href="film/VERA-Flow-Studies.mp4#t=20" data-film="1" data-study="1"><div><img src="media/thumb-jets.jpg" alt="The cross section of thirty-three jet plumes"><span>▶</span></div><h3><small>02</small> Supersonic jets</h3></a>
+      <a href="film/VERA-Flow-Studies.mp4#t=44" data-film="1" data-study="2"><div><img src="media/thumb-wakes.jpg" alt="Counter-rotating water vortices between pin fins"><span>▶</span></div><h3><small>03</small> GPU cooling</h3></a>
+      <a href="film/VERA-Flow-Studies.mp4#t=66" data-film="1" data-study="3"><div><img src="media/thumb-helium.jpg" alt="Computed helium streamlines in a spherical core"><span>▶</span></div><h3><small>04</small> Helium flow</h3></a>
+    </div>
+    <div class="labs"><h3>3D demos</h3>
+      <a href="car/">Race car <span>↗</span></a>
+      <a href="engine/">Single nozzle <span>↗</span></a>
+      <a href="jets/?lang=en#field">33 engines <span>↗</span></a>
+    </div>
+  </section>
+  <section class="wrap" id="mesh">
+    <div class="heading">
+      <h2>Moving mesh</h2>
+      <div class="modes" role="group" aria-label="Display layer">
+        <button type="button" aria-pressed="true" data-layer="both">Both</button>
+        <button type="button" aria-pressed="false" data-layer="mesh">Mesh</button>
+        <button type="button" aria-pressed="false" data-layer="field">Mach</button>
+      </div>
+    </div>
+    <div class="lab">
+      <canvas id="section" width="1440" height="595" aria-label="Cross section of a moving mesh near the nozzle exits. Use the time slider below to change the simulation time."></canvas>
+      <div id="legend"><span>Mach</span><span>0</span><span class="ramp"></span><span>5</span></div>
+      <span id="coords" class="mono" hidden></span>
+      <span class="message" id="loading">Loading mesh…</span>
+    </div>
+    <div class="toolbar">
+      <button type="button" id="toggleMesh" aria-label="Play mesh">▶</button>
+      <input type="range" id="frame" value="32" min="0" max="160" step="1" aria-label="Simulation frame">
+      <output for="frame" id="clock">8.00 ms</output>
+      <button id="speed" type="button" aria-label="Playback speed">1×</button>
+    </div>
+    <div class="under"><span>33 jets &nbsp; / &nbsp; 102 million cells</span><a href="jets/?lang=en#mesh">Explore in 3D ↗</a></div>
+  </section>
+  <section class="wrap" aria-label="Project information">
+    <details id="methods">
+      <summary>Simulation notes</summary>
+      <div class="notes">
+        <p><b>Water spray</b>At 72 km/h, the car enters 80 mm of water. Streaks follow sampled particle velocities. Body contours follow the solver geometry. Particle size is illustrative. The computational box limits the spray.</p>
+        <p><b>Supersonic jets</b>Colour shows Mach number. The moving mesh above tracks the same grid indices over the first 40 ms, near 1 m below the nozzles. Every second line is shown. The separate 3D viewer uses a finer 159 million cell run. Both simulate gas flow without combustion.</p>
+        <p><b>GPU cooling</b>Water flows around 189 copper pins in a conceptual cold plate. Blue and orange show opposite signs of vorticity. Tracer paths use the in-plane velocity. The second colour scale shows water temperature.</p>
+        <p><b>Helium flow</b>The first view follows helium through gyroid channels. The next shows a two-metre spherical core. Streamlines use the computed velocity at each scale. The whole-core model averages over the pores. This is a concept study without full-system experimental validation.</p>
+      </div>
+      <p>Clocks show simulation time. Views may replay the same event at different speeds. Marker brightness and motion help trace the flow. Values outside a colour scale use its end colours.</p>
+    </details>
+    <details id="credits">
+      <summary>Credits &amp; downloads</summary>
+      <p>Simulations and visualisation by VERA. Original instrumental score made with Sound.</p>
+      <p>Car geometry adapted from <a href="https://sketchfab.com/3d-models/aston-martin-f1-amr23-2023-f6ba825a43b146a9b669934a4e1fd529">Redgrund’s AMR23</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The geometry and livery were modified for VERA. No team affiliation.</p>
+      <p class="downloads"><a download href="film/VERA-Fluid-Dynamics.mp4">Film · 1080p ↓</a><a download href="film/VERA-mobile.mp4">Film · 720p ↓</a><a download href="film/VERA-Flow-Studies.mp4">Silent reel · 720p ↓</a></p>
+    </details>
+  </section>
+</main>
+<footer class="wrap"><a href="#top">VERA ↑</a><a href="https://github.com/CANOPY-WORLD/VERA-demos">GitHub ↗</a></footer>
+<dialog id="cinema" aria-label="VERA player">
+  <div class="cap"><h2 id="playing">Fluid Dynamics</h2><button id="dismiss" aria-label="Close player" autofocus>×</button></div>
+  <video controls playsinline preload="none" id="player"></video>
+  <p hidden id="unavailable">Use the MP4 link below to open the film.</p>
+  <div class="player-foot">
+    <div id="jump" role="group" aria-label="Chapters"><button>Water spray</button><button>Jets</button><button>GPU cooling</button><button>Helium</button></div>
+    <a id="download" href="film/VERA-Fluid-Dynamics.mp4" download>MP4 ↓</a>
+  </div>
+</dialog>
+</body>
+</html>
