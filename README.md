@@ -1,27 +1,29 @@
-# VERA · Fluid Dynamics
+# VERA · Physics
 
-[Watch the film](https://canopy-world.github.io/VERA-demos/#film) · [Four flow studies](https://canopy-world.github.io/VERA-demos/#demos) · [Moving mesh](https://canopy-world.github.io/VERA-demos/#mesh)
+[Watch the film](https://canopy-world.github.io/VERA-demos/#film) · [Four demos](https://canopy-world.github.io/VERA-demos/#demos) · [Moving mesh](https://canopy-world.github.io/VERA-demos/#mesh)
 
 A 60-second film with an original instrumental score and a 90-second silent reel. The reel replays selected events from different viewing angles. The on-screen clocks show simulation time.
 
 | Study | Start in the reel | Field |
 | --- | --- | --- |
-| [Water spray](https://canopy-world.github.io/VERA-demos/#spray) | 00:00 | Sampled water particles and speed around an open-wheel car |
+| [Spray and vortices](https://canopy-world.github.io/VERA-demos/#spray) | 00:00 | Water droplets, air vortices and air trails around an open-wheel car |
 | [Supersonic jets](https://canopy-world.github.io/VERA-demos/#jets) | 00:20 | Mach number on a moving mesh |
 | [GPU cooling](https://canopy-world.github.io/VERA-demos/#cooling) | 00:44 | In-plane motion, vorticity and water temperature |
 | [Helium flow](https://canopy-world.github.io/VERA-demos/#helium) | 01:06 | Streamlines at the pore scale and across a conceptual spherical core |
+
+The [race car demo](https://canopy-world.github.io/VERA-demos/#car) opens on the wake at 700.8 ms. Choose **Play chapter** to compare eight seconds of Q surfaces with the same eight seconds of air trails. Choose **Explore in 3D** during the car chapter to rotate the view or adjust the threshold.
 
 The interactive mesh uses 161 snapshots of a cross section in the 102 million cell computation. It displays every other row and column, with a 0.25 ms interval between frames. See the simulation notes on the page for the scope of each model.
 
 ## 3D demos
 
-[Race car](https://canopy-world.github.io/VERA-demos/car/) · [Single nozzle](https://canopy-world.github.io/VERA-demos/engine/) · [33 engines](https://canopy-world.github.io/VERA-demos/jets/?lang=en#field)
+[Race car](https://canopy-world.github.io/VERA-demos/#car) · [Single nozzle](https://canopy-world.github.io/VERA-demos/engine/) · [33 engines](https://canopy-world.github.io/VERA-demos/jets/?lang=en#field)
 
 These viewers use WebGL 2. The 33-engine viewer uses a separate, finer run. The jet simulations omit combustion. The studies illustrate numerical methods and are unsuitable for predicting the performance of real equipment.
 
 ### Spray and air vortices
 
-[Combined view](https://canopy-world.github.io/VERA-demos/car/) · [Front wheel](https://canopy-world.github.io/VERA-demos/car/#wheel) · [Wake](https://canopy-world.github.io/VERA-demos/car/#wake) · [Air trails](https://canopy-world.github.io/VERA-demos/car/#trails)
+[Combined view](https://canopy-world.github.io/VERA-demos/#car) · [Front wheel](https://canopy-world.github.io/VERA-demos/car/#wheel) · [Wake](https://canopy-world.github.io/VERA-demos/car/#wake) · [Air trails](https://canopy-world.github.io/VERA-demos/car/#trails)
 
 [Watch the Q surfaces](https://canopy-world.github.io/VERA-demos/car/spray-q.mp4) or [compare air trails](https://canopy-world.github.io/VERA-demos/car/spray-air.mp4). Both silent clips use the same 201 snapshots and cameras.
 

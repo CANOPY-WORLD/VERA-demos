@@ -66,3 +66,21 @@ dialog::backdrop{background:#010508ed;backdrop-filter:blur(10px)}body:has(dialog
 @media(max-width:880px) and (min-width:651px){.hero h1{font-size:8.1vw}#loop{object-position:30% 44%}}
 .labs em{font-style:normal}
 @media(max-width:880px){.labs em{display:none}}
+.cards a span.cube{font:600 13px/1 Arial,sans-serif;letter-spacing:.02em;background:#071318eb;color:var(--mint);border-color:#a3fbe096}
+#carActions{display:flex;align-items:center;gap:24px;color:#bccbd2;font-size:14px}
+#playCar{display:flex;align-items:center;gap:9px;color:var(--mint)}
+#toCar{margin-left:auto;margin-right:12px;font-size:14px;color:var(--mint)}
+#cinema.is-car{width:min(96vw,1560px);height:min(94dvh,1050px);max-height:100dvh;overflow:hidden}
+#cinema.is-car .cap{position:static;height:52px;padding:5px 16px;background:#0d1921;border-bottom:1px solid var(--line)}
+#carHost{height:calc(100% - 52px);background:#070d10}
+#carHost iframe{display:block;border:0;width:100%;height:100%}
+@media(max-width:650px),(max-height:550px){
+ #cinema.is-car{width:100vw;max-width:100vw;height:100dvh;border:0}
+ #cinema.is-car .cap{height:42px;padding:2px 9px 2px 14px}
+ #carHost{height:calc(100% - 42px)}
+ #carActions{gap:18px;font-size:13px}
+ #toCar{font-size:12px;white-space:nowrap;margin-right:0}
+ .cap h2 span{display:none}
+ .cards a span.cube{font-size:11px}
+}
+@media(max-width:365px){#carActions{font-size:12px;gap:14px}.cards h3{font-size:15px}}
